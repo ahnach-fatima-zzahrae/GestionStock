@@ -114,4 +114,44 @@ public java.util.List<Mouvement> getAllMouvements() throws SQLException {
     return mouvements;
 }
 
+public java.util.List<Mouvement> getMouvementsByProduit(int idProduit)
+        throws SQLException {
+
+    java.util.List<Mouvement> mouvements = new java.util.ArrayList<>();
+
+    String sql = "SELECT * FROM mouvement WHERE id_produit = ? ORDER BY date_mouvement DESC";
+
+    try (Connection con = DBConnection.getConnection();
+         PreparedStatement ps = con.prepareStatement(sql)) {
+
+        ps.setInt(1, idProduit);
+
+        try (java.sql.ResultSet rs = ps.executeQuery()) {
+
+            while (rs.next()) {
+
+                Mouvement m = new Mouvement(
+                    rs.getInt("id_produit"),
+                    rs.getInt("id_utilisateur"),
+                    rs.getString("type_mouvement"),
+                    rs.getInt("quantite"),
+                    rs.getString("motif")
+                );
+
+                m.setIdMouvement(rs.getInt("id_mouvement"));
+
+                java.sql.Timestamp date = rs.getTimestamp("date_mouvement");
+
+                if (date != null) {
+                    m.setDateMouvement(date.toLocalDateTime());
+                }
+
+                mouvements.add(m);
+            }
+        }
+    }
+
+    return mouvements;
+}
+
 }
