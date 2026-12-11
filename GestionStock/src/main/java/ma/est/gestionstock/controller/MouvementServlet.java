@@ -8,7 +8,7 @@ import ma.est.gestionstock.model.Produit;
 import ma.est.gestionstock.dao.MouvementDAO;
 import ma.est.gestionstock.model.Mouvement;
 import ma.est.gestionstock.dao.ProduitDAO;
-import ma.est.gestionstock.model.Produit;
+
 
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
