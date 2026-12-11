@@ -1,4 +1,5 @@
 
+
 package ma.est.gestionstock.controller;
 
 import java.io.IOException;
@@ -33,6 +34,9 @@ public class LoginServlet extends HttpServlet {
 
         Utilisateur utilisateur =
                 utilisateurDAO.authentifier(email, motDePasse);
+
+        System.out.println("Email reçu: " + email);
+        System.out.println("Utilisateur trouvé: " + (utilisateur != null));
 
         if (utilisateur != null) {
 
