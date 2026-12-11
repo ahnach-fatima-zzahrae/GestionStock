@@ -12,6 +12,7 @@ public class Mouvement {
     private int quantite;
     private LocalDateTime dateMouvement;
     private String motif;
+    private String nomProduit;
 	public int getIdMouvement() {
 		return idMouvement;
 	}
@@ -23,6 +24,13 @@ public class Mouvement {
 	}
 	public void setIdProduit(int idProduit) {
 		this.idProduit = idProduit;
+	}
+	public String getNomProduit() {
+	    return nomProduit;
+	}
+
+	public void setNomProduit(String nomProduit) {
+	    this.nomProduit = nomProduit;
 	}
 	public int getIdUtilisateur() {
 		return idUtilisateur;

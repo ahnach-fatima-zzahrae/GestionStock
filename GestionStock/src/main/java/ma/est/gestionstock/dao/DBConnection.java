@@ -16,6 +16,12 @@ public class DBConnection {
 
     public static Connection getConnection() throws SQLException {
 
+        try {
+            Class.forName("com.mysql.cj.jdbc.Driver");
+        } catch (ClassNotFoundException e) {
+            throw new SQLException("MySQL Driver introuvable !", e);
+        }
+
         return DriverManager.getConnection(URL, USER, PASSWORD);
     }
 }
